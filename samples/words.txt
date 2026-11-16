@@ -1,0 +1,4 @@
+The building has a door and a window. The door opens into a room.
+This room has one door and two windows. A wall stands beside the door.
+The building model stores each wall, each door, and each window.
+A student reads the model and counts every door in the building.

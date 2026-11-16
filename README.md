@@ -1,0 +1,32 @@
+# IFC 查询小系统
+
+第 1 周再开始写代码。规格以 `../计划.md` 第 2–4 周为准。
+
+## 要做出来的
+
+本地网页，读取 `samples/` 里的 `.ifc`：
+
+- 统计 `IfcWall`（含 `IfcWallStandardCase`）、`IfcDoor`、`IfcWindow`、`IfcSpace`、`IfcBuildingStorey`
+- 列出楼层
+- 列出空间的名称、所在楼层、面积（模型里没有面积就显示空）
+- 只回答三句话：有多少扇门、有多少个房间、有哪些楼层
+
+## 技术
+
+Python 3.11+、FastAPI、IfcOpenShell。一个 HTML 页面。不使用前端框架，不接大模型，不做三维，不做登录。
+
+`model` 参数只允许 `samples/` 里的文件名。
+
+## 样例
+
+从 https://github.com/buildingSMART/Sample-Test-Files 下载小于 5MB 的 `.ifc`，放进 `samples/`。至少两份。
+
+## 依赖安装（第 2 周再用）
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install ifcopenshell fastapi uvicorn
+```
+
+启动命令在第 4 周写死到这里，并保证按文档能从空环境跑通。
