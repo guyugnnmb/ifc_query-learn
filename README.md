@@ -33,17 +33,33 @@ pip install ifcopenshell fastapi uvicorn
 
 
 ## 已经可用
-创建虚拟环境
-```python3 -m venv .venv```
-```source .venv/bin/activate```
-安装包
-```pip install fastapi uvicorn```
 
-统计词频(默认为前10个高频词)
-```python3 wordfreq.py samples/text.txt```
+建环境并安装接口用的包：
 
-启用接口(占用1个终端)
-```uvicorn app:app --reload```
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install fastapi uvicorn
+```
+
+统计词频，默认打印前 10 个：
+
+```bash
+python wordfreq.py samples/words.txt
+```
+
+启动接口，这个命令会占住当前终端：
+
+```bash
+uvicorn app:app --reload
+```
+
+另开一个终端：
+
+```bash
+curl http://127.0.0.1:8000/
+curl "http://127.0.0.1:8000/echo?q=door"
+```
 
 
 
