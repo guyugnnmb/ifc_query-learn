@@ -1,6 +1,5 @@
 import sys
 from pathlib import Path
-from typing import Tuple
 
 class WordCounter :
     def __init__(self, path) -> None:

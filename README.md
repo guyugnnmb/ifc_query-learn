@@ -30,3 +30,20 @@ pip install ifcopenshell fastapi uvicorn
 ```
 
 启动命令在第 4 周写死到这里，并保证按文档能从空环境跑通。
+
+
+## 已经可用
+创建虚拟环境
+```python3 -m venv .venv```
+```source .venv/bin/activate```
+安装包
+```pip install fastapi uvicorn```
+
+统计词频(默认为前10个高频词)
+```python3 wordfreq.py samples/text.txt```
+
+启用接口(占用1个终端)
+```uvicorn app:app --reload```
+
+
+
