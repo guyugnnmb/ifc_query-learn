@@ -28,12 +28,15 @@ def storeys(path) -> list[str]:
         storeys_name.append(storey.Name or storey.GlobalId) 
     return storeys_name
 
-def space(path) : 
+def spaces(path :str, storey: str | None = None) : 
     model = get_model(path) 
     result = []
     for space in model.by_type("IfcSpace") :
         parent = element.get_parent(cast(ifcopenshell.entity_instance,space), ifc_class="IfcBuildingStorey")
             # 所在楼层
+        parent_name = (parent.Name or parent.GlobalId) if parent else None
+        if storey is not None and storey != parent_name : 
+            continue
         psets = element.get_psets(cast(ifcopenshell.entity_instance,space))
         quantities = psets.get("Qto_SpaceBaseQuantities" , {})
         area = quantities.get("NetFloorArea") 
@@ -41,11 +44,13 @@ def space(path) :
             area = quantities.get("GrossFloorArea")
         result.append({
             "Name" : space.Name or space.GlobalId,
-            "Storey" : (parent.Name or parent.GlobalId) if parent else None, 
+            "Storey" : parent_name,
             "Area" : area
         })
     return result
 
+def answer(path :str, question :str) -> str :
+    return "..."
 
 def main() :
     if len(sys.argv) != 2 : 
@@ -55,7 +60,7 @@ def main() :
     # output
     print(f"数量: {summarise(path)}")
     print(f"楼层: {storeys(path)}")
-    print(f"空间: {space(path)}")
+    print(f"空间: {spaces(path)}")
     return
 
 if __name__ == "__main__" : 
