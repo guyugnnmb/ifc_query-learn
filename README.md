@@ -61,5 +61,21 @@ curl http://127.0.0.1:8000/
 curl "http://127.0.0.1:8000/echo?q=door"
 ```
 
+## IFC 数量
+先安装 `ifcopenshell`，再统计：
+  ```bash
+pip install ifcopenshell
+python -c 'import count_ifc; print(count_ifc.summarise("samples/Building-Architecture.ifc"))'
+python -c 'import count_ifc; print(count_ifc.summarise("samples/wall-with-opening-and-window.ifc"))'
+  ```
+`samples/Building-Architecture.ifc`：
+  ```text
+{'IfcWall': 4, 'IfcDoor': 0, 'IfcWindow': 0, 'IfcSpace': 2, 'IfcBuildingStorey': 1}
+  ```
+`samples/wall-with-opening-and-window.ifc`：
+  ```text
+{'IfcWall': 1, 'IfcDoor': 0, 'IfcWindow': 1, 'IfcSpace': 0, 'IfcBuildingStorey': 1}
+```
+文件打不开时，`summarise` 会抛出 `ValueError`，并带上文件路径。
 
 
