@@ -78,4 +78,10 @@ python -c 'import count_ifc; print(count_ifc.summarise("samples/wall-with-openin
 ```
 文件打不开时，`summarise` 会抛出 `ValueError`，并带上文件路径。
 
+## 运行
+```python3 count_ifc.py ?.ifc```
+输出数量，楼层，空间名单
 
+额外使用了
+```counts["IfcWall"] += len(model.by_type("IfcWallStandardCase"))```
+来统计不同格式的墙数量

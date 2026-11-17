@@ -1,44 +1,61 @@
+import sys
 import ifcopenshell
 import ifcopenshell.util.element as element
 from typing import cast
-
-# # model = ifcopenshell.open("samples/wall-with-opening-and-window.ifc")
-# model = ifcopenshell.open("samples/Building-Architecture.ifc")
-#
-#     # 整体遍历
-# for kind in ("IfcWall", "IfcDoor", "IfcWindow", "IfcSpace", "IfcBuildingStorey") :
-#     # print(f"{kind} {len(model.by_type(kind))}")
-#     pass
-# #
-#     # 楼层
-# for storey in model.by_type("IfcBuildingStorey") :
-#     print(storey.Name)
-#
-#     # 房间
-# for space in model.by_type("IfcSpace") :
-#     if space.Name : 
-#         print(space.Name)
-#     else :
-#         print(space.GlobalId)
-#     print(element.get_psets(cast(ifcopenshell.entity_instance,space)))
-#         # 输出面积(dict)
-
 # 封装
-def summarise(path) :
-    # 防止非法路径
+    # 返回合法模型
+def get_model(path) :
     try :
-        model = ifcopenshell.open(path)
-    except Exception as e:
+        model = ifcopenshell.open(path) 
+    except Exception as e :
         raise ValueError(f"打不开ifc文件 : {path}") from e
-    # model = ifcopenshell.open(path)
+    return model
+
+    # 返回图中物件及其数量
+def summarise(path) -> dict :
+    model = get_model(path)
     counts = {} 
     for kind in ("IfcWall", "IfcDoor", "IfcWindow", "IfcSpace", "IfcBuildingStorey") :
         counts[kind] = len(model.by_type(kind))
+    counts["IfcWall"] += len(model.by_type("IfcWallStandardCase"))
     return counts
 
+    # 返回楼层名单
+def storeys(path) -> list[str]:
+    model = get_model(path)
+    storeys_name = []
+    for storey in model.by_type("IfcBuildingStorey") :
+        storeys_name.append(storey.Name or storey.GlobalId) 
+    return storeys_name
+
+def space(path) : 
+    model = get_model(path) 
+    result = []
+    for space in model.by_type("IfcSpace") :
+        parent = element.get_parent(cast(ifcopenshell.entity_instance,space), ifc_class="IfcBuildingStorey")
+            # 所在楼层
+        psets = element.get_psets(cast(ifcopenshell.entity_instance,space))
+        quantities = psets.get("Qto_SpaceBaseQuantities" , {})
+        area = quantities.get("NetFloorArea") 
+        if area is None : 
+            area = quantities.get("GrossFloorArea")
+        result.append({
+            "Name" : space.Name or space.GlobalId,
+            "Storey" : (parent.Name or parent.GlobalId) if parent else None, 
+            "Area" : area
+        })
+    return result
+
+
 def main() :
-    dict = summarise("samples/Building-Architecture.ifc")
-    print(dict)
+    if len(sys.argv) != 2 : 
+        raise SystemExit("用法: python count_ifc.py samples/xxx.ifc")
+    path = (sys.argv[1])
+    
+    # output
+    print(f"数量: {summarise(path)}")
+    print(f"楼层: {storeys(path)}")
+    print(f"空间: {space(path)}")
     return
 
 if __name__ == "__main__" : 
