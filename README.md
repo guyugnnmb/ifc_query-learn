@@ -1,6 +1,6 @@
 # IFC 查询小系统
 
-读取 `samples/` 里的 IFC 模型，统计构件数量、列出楼层和空间。完整规格见 `../计划.md` 第 2–4 周。
+读取 `samples/` 里的 IFC 模型，统计构件数量、列出楼层和空间。
 
 ## 目标
 
@@ -73,7 +73,7 @@ python -c "import count_ifc; print(count_ifc.spaces('samples/Building-Architectu
 - `summarise(path)`：五类构件数量。`IfcWallStandardCase` 是 IFC2x3 常见的墙类型，`by_type` 默认只数精确类型，所以单独加一次。
 - `storeys(path)`：楼层名单。名字为空时退回 `GlobalId`。
 - `spaces(path, storey=None)`：空间名称、楼层、面积。空间和楼层在这份模型里通过 `IfcRelAggregates` 关联；`get_container` 返回 `None`，所以用 `get_parent(space, ifc_class="IfcBuildingStorey")` 取父楼层。
-- `answer(path, question)`：第 3 周先留空壳，第 4 周实现三句问答。
+- `answer(path, question)`：实现三句问答。
 
 空间名或楼层名为空时退回 `GlobalId`。面积来自 `Qto_SpaceBaseQuantities` 的 `NetFloorArea`，取不到再试 `GrossFloorArea`。`Building-Architecture.ifc` 只有墙和板的工程量，没有空间工程量，所以 `Area` 是 `None`；`wall-with-opening-and-window.ifc` 没有空间。
 
@@ -94,7 +94,7 @@ curl "http://127.0.0.1:8000/echo?q=door"
 
 ## 词频脚本
 
-第 1 周的练习，默认打印前 10 个：
+第 1 天的练习，默认打印前 10 个：
 
 ```bash
 python wordfreq.py samples/words.txt
