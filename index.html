@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>ifc 查询</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>IFC 查询</h1>
+    <select id="model">
+        <option value="Building-Architecture.ifc">Building-Architecture.ifc</option>
+        <option value="wall-with-opening-and-window.ifc">wall-with-opening-and-window.ifc</option>
+    </select>
+
+    <p id="summary">还没查询</p>
+    <p id="storeys">楼层还没查询</p>
+    <table>
+        <thead>
+            <tr>
+                <th>名称</th><th>楼层</th><th>面积</th>
+            </tr>
+        </thead>
+        <tbody id="spaces">
+        </tbody>
+    </table>
+   <!-- <p id="spaces">房间还没查询</p> -->
+    <button id="load">读取数量</button>
+
+    <p id="answer">还没提问</p>
+    <button id="ask-rooms">有多少个房间</button>
+    <p id="answer-door">还没提问</p>
+    <button id="ask-door">有多少扇门</button>
+
+    <p id="answer-storey">还没提问</p>
+    <button id="ask-storey">有哪些楼层</button>
+    <script src="script.js"></script>
+</body>
+</html>

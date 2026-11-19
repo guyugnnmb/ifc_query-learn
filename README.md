@@ -90,7 +90,7 @@ curl http://127.0.0.1:8000/
 curl "http://127.0.0.1:8000/echo?q=door"
 ```
 
-目前只有 `/` 和 `/echo` 两个练习路由。第 4 周再加 `/api/summary`、`/api/storeys`、`/api/spaces`、`/api/ask`。
+页面在 http://127.0.0.1:8000/page 。下拉框选择 `samples/` 里的模型，然后点「读取数量」。三个按钮分别问房间数、门数和楼层名。
 
 ## 词频脚本
 

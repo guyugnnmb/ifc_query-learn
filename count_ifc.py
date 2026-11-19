@@ -50,13 +50,19 @@ def spaces(path :str, storey: str | None = None) :
     return result
 
 def answer(path :str, question :str) -> str :
-    return "..."
+    if question == "有多少扇门" :
+        return str(summarise(path)["IfcDoor"])
+    if question == "有多少个房间" :
+        return str(summarise(path)["IfcSpace"])
+    if question == "有哪些楼层" :
+        return "、".join(storeys(path))
+    return "暂不支持该语句"
 
 def main() :
     if len(sys.argv) != 2 : 
         raise SystemExit("用法: python count_ifc.py samples/xxx.ifc")
     path = (sys.argv[1])
-    
+       
     # output
     print(f"数量: {summarise(path)}")
     print(f"楼层: {storeys(path)}")
