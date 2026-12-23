@@ -22,7 +22,7 @@ Python 3.11+、FastAPI、IfcOpenShell。一个 HTML 页面。不使用前端框�
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install ifcopenshell fastapi uvicorn
+pip install -r requirements.txt
 ```
 
 ## 样例

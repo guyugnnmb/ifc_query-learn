@@ -1,10 +1,5 @@
-# from os import path
-from os import path
-from os.path import samefile
 from pathlib import Path
-import re
-from fastapi import FastAPI, File, HTTPException
-from pydantic import HttpUrl
+from fastapi import FastAPI, HTTPException
 import count_ifc
 from fastapi.responses import HTMLResponse, FileResponse
 
