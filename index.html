@@ -3,37 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <title>ifc 查询</title>
+    <title>IFC 模型查询</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>IFC 查询</h1>
-    <select id="model">
-        <option value="Building-Architecture.ifc">Building-Architecture.ifc</option>
-        <option value="wall-with-opening-and-window.ifc">wall-with-opening-and-window.ifc</option>
-    </select>
+    <main class="page">
+        <header class="topbar">
+            <div class="title-group">
+                <h1>IFC 模型查询</h1>
+                <p class="subtitle">自动读取 samples/ 目录中的 IFC 文件</p>
+            </div>
+            <div class="controls">
+                <select id="model" class="model-select" aria-label="选择 IFC 模型"></select>
+                <button id="load" class="btn btn-primary" type="button">读取模型</button>
+            </div>
+        </header>
 
-    <p id="summary">还没查询</p>
-    <p id="storeys">楼层还没查询</p>
-    <table>
-        <thead>
-            <tr>
-                <th>名称</th><th>楼层</th><th>面积</th>
-            </tr>
-        </thead>
-        <tbody id="spaces">
-        </tbody>
-    </table>
-   <!-- <p id="spaces">房间还没查询</p> -->
-    <button id="load">读取数量</button>
+        <div id="status" class="status-banner" role="alert"></div>
 
-    <p id="answer">还没提问</p>
-    <button id="ask-rooms">有多少个房间</button>
-    <p id="answer-door">还没提问</p>
-    <button id="ask-door">有多少扇门</button>
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">构件数量</h2>
+                <span id="current-model" class="card-meta">未加载</span>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-item">
+                    <span class="kpi-label">墙</span>
+                    <span class="kpi-type">IfcWall</span>
+                    <span id="count-wall" class="kpi-value">—</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-label">门</span>
+                    <span class="kpi-type">IfcDoor</span>
+                    <span id="count-door" class="kpi-value">—</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-label">窗</span>
+                    <span class="kpi-type">IfcWindow</span>
+                    <span id="count-window" class="kpi-value">—</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-label">空间</span>
+                    <span class="kpi-type">IfcSpace</span>
+                    <span id="count-space" class="kpi-value">—</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-label">楼层</span>
+                    <span class="kpi-type">IfcBuildingStorey</span>
+                    <span id="count-storey" class="kpi-value">—</span>
+                </div>
+            </div>
+        </section>
 
-    <p id="answer-storey">还没提问</p>
-    <button id="ask-storey">有哪些楼层</button>
-    <script src="script.js"></script>
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">楼层与空间</h2>
+                <span id="space-count" class="card-meta"></span>
+            </div>
+            <div id="storeys" class="storey-list"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>空间名称</th>
+                            <th>所在楼层</th>
+                            <th class="numeric">面积 (m²)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="spaces">
+                        <tr>
+                            <td class="empty-cell" colspan="3">尚未读取模型</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">固定问答</h2>
+                <span class="card-meta">基于当前选中模型</span>
+            </div>
+            <div class="qa-grid">
+                <div class="qa-item">
+                    <button id="ask-rooms" class="btn btn-secondary" type="button">有多少个房间</button>
+                    <p id="answer" class="qa-answer muted">点击查询</p>
+                </div>
+                <div class="qa-item">
+                    <button id="ask-door" class="btn btn-secondary" type="button">有多少扇门</button>
+                    <p id="answer-door" class="qa-answer muted">点击查询</p>
+                </div>
+                <div class="qa-item">
+                    <button id="ask-storey" class="btn btn-secondary" type="button">有哪些楼层</button>
+                    <p id="answer-storey" class="qa-answer muted">点击查询</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js"></script>
 </body>
 </html>
